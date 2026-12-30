@@ -1,22 +1,26 @@
 import { Link } from "react-router-dom";
 
-function Navbar() {
+function Navbar({ user, onOpenAuth, onLogout }) {
   return (
     <nav className="navbar">
-      <div className="logo">
-        Foodie
-      </div>
+      <div className="logo">Foodie</div>
 
       <ul className="nav-links">
         <li><Link to="/">Home</Link></li>
         <li><Link to="/recipes">Recipes</Link></li>
-        <li><Link to="/categories">Categories</Link></li>
-        <li><Link to="/about">About</Link></li>
+        {user && <li><Link to="/account">My Account</Link></li>}
+        {user?.role === "admin" && <li><Link to="/admin">Admin</Link></li>}
       </ul>
 
       <div className="nav-buttons">
-        <button className="login-btn">Login</button>
-        <button className="register-btn">Register</button>
+        {user ? (
+          <button className="login-btn" onClick={onLogout}>Logout</button>
+        ) : (
+          <>
+            <button className="login-btn" onClick={() => onOpenAuth("login")}>Login</button>
+            <button className="register-btn" onClick={() => onOpenAuth("register")}>Register</button>
+          </>
+        )}
       </div>
     </nav>
   );
