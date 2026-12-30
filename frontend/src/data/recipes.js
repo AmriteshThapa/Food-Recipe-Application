@@ -1,3 +1,5 @@
+export const categories = ["Breakfast", "Lunch", "Dinner", "Snacks", "Desserts", "Beverages"];
+
 const recipes = [
   {
     id: 1,
@@ -32,6 +34,41 @@ const recipes = [
     ingredients: ["1 cup mango pulp", "1 cup yogurt", "1/2 cup milk", "1 tbsp sugar", "Ice cubes"],
     steps: ["Add everything to a blender.", "Blend until smooth.", "Pour into glasses and serve chilled."],
   },
+  {
+    id: 4,
+    title: "Vegetable Pulao",
+    description: "Fragrant rice with mixed vegetables.",
+    category: "Lunch",
+    prepTime: 15,
+    cookTime: 25,
+    image: "/images/pulao.jpeg",
+    ingredients: ["1 cup basmati rice", "1 cup mixed vegetables", "1 onion", "Whole spices", "2 tbsp oil", "Salt to taste"],
+    steps: ["Soak the rice for 15 minutes.", "Fry the spices and onion.", "Add the vegetables and rice.", "Add 2 cups water and salt.", "Cover and cook until soft."],
+  },
+  {
+    id: 5,
+    title: "Samosa",
+    description: "Crispy pastry with spiced potato.",
+    category: "Snacks",
+    prepTime: 30,
+    cookTime: 20,
+    image: "/images/samosa.jpeg",
+    ingredients: ["2 cups flour", "3 boiled potatoes", "1/2 cup peas", "1 tsp cumin", "Spices and salt", "Oil for frying"],
+    steps: ["Knead a firm dough.", "Cook the potato filling with spices.", "Shape cones and fill them.", "Seal the edges.", "Fry on low heat until golden."],
+  },
+  {
+    id: 6,
+    title: "Gulab Jamun",
+    description: "Soft milk dumplings in sugar syrup.",
+    category: "Desserts",
+    prepTime: 20,
+    cookTime: 25,
+    image: "/images/gulab_jamun.jpeg",
+    ingredients: ["1 cup milk powder", "1/4 cup flour", "3 tbsp milk", "1 cup sugar", "1 cup water", "Cardamom", "Oil for frying"],
+    steps: ["Boil sugar, water and cardamom into a syrup.", "Make a soft dough.", "Roll small smooth balls.", "Fry on low heat until brown.", "Soak in warm syrup for an hour."],
+  },
 ];
 
-export default recipes;
+const saved = JSON.parse(localStorage.getItem("myRecipes") || "[]");
+
+export default [...recipes, ...saved];

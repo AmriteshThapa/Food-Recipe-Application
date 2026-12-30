@@ -1,5 +1,6 @@
+import { Link } from "react-router-dom";
 import RecipeCard from "../components/RecipeCard";
-import recipes from "../data/recipes";
+import recipes, { categories } from "../data/recipes";
 
 function Home() {
   return (
@@ -7,6 +8,15 @@ function Home() {
       <section className="hero">
         <h1>Find your next favourite recipe</h1>
         <p>Explore easy recipes for every meal of the day.</p>
+      </section>
+
+      <section className="categories">
+        <h2>Categories</h2>
+        <div className="category-list">
+          {categories.map((c) => (
+            <Link key={c} to={`/recipes?category=${c}`} className="category-card">{c}</Link>
+          ))}
+        </div>
       </section>
 
       <section className="popular">
