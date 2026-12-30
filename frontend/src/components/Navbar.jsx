@@ -3,7 +3,9 @@ import { Link } from "react-router-dom";
 function Navbar({ user, onLogout }) {
   return (
     <nav className="navbar">
-      <div className="logo">Foodie</div>
+      <Link to="/" className="logo">
+        <img src="/images/logo.png" alt="Foodie" />
+      </Link>
 
       <ul className="nav-links">
         <li><Link to="/">Home</Link></li>

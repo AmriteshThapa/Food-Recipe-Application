@@ -38,7 +38,7 @@ function App() {
         <Route path="/signup" element={user ? <Navigate to="/account" /> : <Signup onLogin={saveUser} />} />
         <Route path="/account" element={user ? <UserDashboard user={user} onUpdate={saveUser} /> : <Navigate to="/login" />} />
         <Route path="/admin" element={user?.role === "admin" ? <AdminDashboard /> : <Navigate to="/" />} />
-        <Route path="/add" element={user ? <AddRecipe /> : <Navigate to="/" />} />
+        <Route path="/add" element={user ? <AddRecipe user={user} /> : <Navigate to="/" />} />
       </Routes>
 
       <Footer />

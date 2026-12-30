@@ -1,0 +1,33 @@
+.admin {
+  background: #222222;
+  color: white;
+  padding: 30px 60px;
+  text-align: left;
+  flex: 1;
+}
+
+.admin h2,
+.admin h3 {
+  color: #e65c32;
+  margin: 20px 0 10px;
+}
+
+.admin table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.admin td {
+  padding: 10px;
+  border-bottom: 1px solid #444444;
+}
+
+.admin button {
+  background: #e65c32;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  padding: 6px 12px;
+  margin-right: 8px;
+  cursor: pointer;
+}

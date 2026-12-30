@@ -2,7 +2,7 @@ import { useState } from "react";
 
 const options = ["Breakfast", "Lunch", "Dinner", "Snacks", "Desserts", "Beverages"];
 
-function AddRecipe() {
+function AddRecipe({ user }) {
   const [form, setForm] = useState({
     title: "", description: "", category: "Breakfast",
     prepTime: "", cookTime: "", ingredients: "", steps: "",
@@ -38,6 +38,7 @@ function AddRecipe() {
     const recipe = {
       ...form,
       id: Date.now(),
+      createdBy: user.email.toLowerCase(),
       image,
       prepTime: Number(form.prepTime),
       cookTime: Number(form.cookTime),

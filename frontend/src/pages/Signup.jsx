@@ -1,14 +1,16 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { addUser } from "../data/users";
 
-function Signup({ onLogin }) {
+function Signup() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
   function handleSubmit(e) {
     e.preventDefault();
-    onLogin({ name, email, role: "user", diet: "Vegetarian" });
+    const created = addUser(name, email);
+    alert(created ? "Account created. Wait for admin approval." : "This email is already registered.");
   }
 
   return (
