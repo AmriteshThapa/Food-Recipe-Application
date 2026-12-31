@@ -1,3 +1,4 @@
+import { findUser } from "../data/users";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 
@@ -7,9 +8,13 @@ function Login({ onLogin }) {
   const [role, setRole] = useState("user");
 
   function handleSubmit(e) {
-    e.preventDefault();
-    onLogin({ name: email.split("@")[0], email, role, diet: "Vegetarian" });
+  e.preventDefault();
+  if (role === "user" && findUser(email)?.status !== "approved") {
+    alert("This account is not approved yet.");
+    return;
   }
+  onLogin({ name: email.split("@")[0], email, role, diet: "Vegetarian" });
+}
 
   return (
     <main className="auth">
